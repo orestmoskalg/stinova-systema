@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Настінна система в 3D</title>
+<meta name="claude:search" content="Інтерактивна 3D-модель настінної системи з горіховими панелями, полицями й столом. Можна обертати, переставляти полиці по пазах рейок, розсувати деталі, проходити монтаж по кроках і дивитися вузли кріплення в розрізі.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5d3cf,#171513);--panel:light-dark(#ffffff,#24201d);--ink:light-dark(#1f1a16,#f2eeea);--soft:light-dark(#645b53,#b5aaa0);--line:light-dark(#dedad5,#3d3631);--hit:light-dark(#2447d6,#a3b4ff);--onhit:light-dark(#ffffff,#141a38);--fill:light-dark(#f1efec,#312b27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,"Segoe UI",system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) 372px;height:100dvh;overflow:hidden}
+#view{position:relative;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none;outline-offset:-3px}
+#msg{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-size:18px}
+#tag{position:absolute;left:0;top:0;background:var(--hit);color:var(--onhit);font-weight:600;font-size:15px;padding:5px 11px;border-radius:6px;pointer-events:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+#hint{position:absolute;left:12px;bottom:12px;margin:0;font-size:14px;color:var(--ink);background:var(--panel);border-radius:6px;padding:4px 10px;pointer-events:none;max-width:calc(100% - 24px)}
+aside{background:var(--panel);overflow-y:auto;padding:22px 22px 28px;display:flex;flex-direction:column;gap:18px}
+h1{font-size:25px;line-height:1.1;margin:0;font-weight:700;letter-spacing:-.01em}
+h2{font-size:18px;line-height:1.25;margin:0;font-weight:600}
+p{margin:0}.soft{color:var(--soft);font-size:15px}h1+p,h2+p{margin-top:6px}h2+dl{margin-top:10px}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--fill);border-radius:10px;padding:3px}
+button{font:inherit;color:inherit;background:var(--fill);border:0;border-radius:8px;min-height:44px;padding:6px 14px;cursor:pointer}
+button:hover{background:var(--line)}button:disabled{opacity:.35;cursor:default}
+nav button{padding:4px;font-size:15px;background:none}nav button[aria-pressed=true]{background:var(--panel);font-weight:600;box-shadow:0 1px 3px #0003}
+:focus-visible{outline:3px solid var(--hit);outline-offset:2px}
+.main{background:var(--hit);color:var(--onhit);font-weight:600}.main:hover{background:var(--hit);filter:brightness(1.08)}
+section{display:flex;flex-direction:column;gap:14px}section[hidden],[hidden]{display:none!important}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row>*{flex:1 1 auto}
+.pick button[aria-pressed=true],.shelf[aria-current=true]{box-shadow:inset 0 0 0 2px var(--hit)}
+label.r{display:grid;gap:4px;font-weight:500}input[type=range]{width:100%;height:32px;accent-color:var(--hit);margin:0}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.checks label{display:flex;gap:9px;align-items:center;min-height:44px;font-size:15px}.checks input{width:20px;height:20px;accent-color:var(--hit);flex:none}
+#shelves{display:grid;gap:7px}
+.shelf{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;gap:6px;align-items:center;background:var(--fill);border-radius:10px;padding:5px}
+.shelf .n{background:none;text-align:start;padding:4px 8px;line-height:1.25}.shelf .n b{display:block;font-weight:600;font-size:15px}.shelf .n span{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.shelf .a{background:var(--panel);padding:0;font-size:17px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 14px;margin:0;font-size:15px}dt{color:var(--soft)}dd{margin:0}
+#card{border-top:1px solid var(--line);padding-top:16px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}ol button{width:100%;text-align:start;background:none;display:flex;gap:10px;align-items:baseline}
+ol i{flex:none;width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--soft)}ol .done i{background:var(--soft)}ol [aria-current=step]{background:var(--fill);font-weight:600}ol [aria-current=step] i{background:var(--hit);box-shadow:none}
+@media(max-width:820px){body{grid-template-columns:minmax(0,1fr);grid-template-rows:52dvh minmax(0,1fr)}aside{padding:16px 16px 28px;gap:14px}h1{font-size:21px}#hint{display:none}}
+</style></head><body>
+<div id="view"><canvas tabindex="0" aria-label="3D-модель настінної системи"></canvas><div id="tag" hidden></div><p id="hint"></p><div id="msg">Завантажую модель…</div></div>
+<aside>
+<header><h1>Настінна система в 3D</h1><p class="soft" id="size"></p></header>
+<nav id="modes"><button data-m="look">Огляд</button><button data-m="move">Полиці</button><button data-m="build">Монтаж</button><button data-m="node">Вузли</button></nav>
+
+<section id="s-look"><div class="row pick" id="cams"></div>
+<label class="r">Розсунути деталі<input type="range" id="explode" min="0" max="100" value="0"></label>
+<div class="checks" id="layers"></div>
+<div id="card"></div></section>
+
+<section id="s-move" hidden><p>Тягніть полицю вгору чи вниз або натискайте стрілки. Вона піднімається на 7 мм, виходить із пазів і сідає в нові, крок 50 мм.</p>
+<div id="shelves"></div>
+<div class="row"><button id="reset">Як у проєкті</button><button id="copy">Скопіювати висоти</button></div>
+<p class="soft">Нове розташування лишається тільки на цій сторінці. Файл SketchUp воно не змінює.</p></section>
+
+<section id="s-build" hidden><ol id="steps"></ol><div><h2 id="st"></h2><p id="sd"></p></div>
+<div class="row"><button id="prev">Назад</button><button id="play" class="main">Показати все</button><button id="next">Далі</button></div></section>
+
+<section id="s-node" hidden><div class="row pick" id="nodes"></div><div><h2 id="nt"></h2><p id="nd"></p></div>
+<label class="r">Рух вручну<input type="range" id="nr" min="0" max="100" value="0"></label>
+<button id="np" class="main">Програти рух</button><p class="soft">Модель розрізано площиною. Світлий зріз — ДСП, сірий — рейка, синій — кронштейн, кліпса й кріплення Click.</p></section>
+</aside>
+<script src="data.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script type="module">
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],msg=$('#msg');
+try{
+if(!window.MODEL)throw Error('немає файлу data.js поруч зі сторінкою');
+const THREE=await import('three'),{OrbitControls}=await import('three/addons/controls/OrbitControls.js'),{RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+const M=window.MODEL,P=M.par,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mm=v=>(Math.round(v*10)/10).toLocaleString('uk-UA',{useGrouping:false});
+const V=(x,y,z)=>new THREE.Vector3(x/1000,z/1000,-y/1000);           // SketchUp (мм, Z вгору) → three (м, Y вгору)
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+
+// ---------- сцена
+const canvas=$('canvas'),R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.toneMapping=THREE.NeutralToneMapping;R.toneMappingExposure=1.02;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.02,30),ctl=new OrbitControls(cam,canvas);
+ctl.enableDamping=!calm;ctl.minDistance=.12;ctl.maxDistance=9;
+scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.55;
+const sun=new THREE.DirectionalLight(0xfff4e6,2.3);sun.position.set(-1.9,3.9,3.1);sun.target.position.set(0,1.2,0);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);
+Object.assign(sun.shadow.camera,{left:-2.2,right:2.2,top:2.2,bottom:-2.2,near:.5,far:9});sun.shadow.bias=-.0002;sun.shadow.normalBias=.0012;sun.shadow.radius=4;scene.add(sun,sun.target);
+const root=new THREE.Group();root.rotation.x=-Math.PI/2;root.scale.setScalar(.001);scene.add(root);
+
+const wood=await new THREE.TextureLoader().loadAsync(M.tex);wood.colorSpace=THREE.SRGBColorSpace;wood.wrapS=wood.wrapT=THREE.RepeatWrapping;wood.anisotropy=R.capabilities.getMaxAnisotropy();
+const look={dsp:[{map:wood,roughness:.62},0xc4a47c],black:[{color:0x1d1d1f,roughness:.5,metalness:.35},0x3f63e0],nickel:[{color:0xb9b7b1,roughness:.35,metalness:.8},0x3f63e0],plastic:[{color:0x9a9c9e,roughness:.6},0x3f63e0],wall:[{color:0xe6e3dd,roughness:.95},0xa9a59e],floor:[{color:0xbdb9b2,roughness:.9},0x9a958c]};
+const mats={};
+function mat(d){const k=d.mat+'|'+d.tag;if(mats[k])return mats[k];const[o,cut]=look[d.mat],m=new THREE.MeshStandardMaterial({...o,side:THREE.DoubleSide,shadowSide:THREE.DoubleSide});
+ const c=new THREE.Color(d.name.startsWith('Рейка')?0x77797f:cut);
+ m.onBeforeCompile=s=>{s.uniforms.cut={value:c};s.fragmentShader='uniform vec3 cut;\n'+s.fragmentShader.replace('#include <opaque_fragment>','if(!gl_FrontFacing)outgoingLight=cut;\n#include <opaque_fragment>')};   // виворіт = колір зрізу
+ return mats[k]=m}
+const ink=new THREE.LineBasicMaterial({color:0x120d09,transparent:true,opacity:.38});
+const defs={};
+for(const d of M.defs){const g=new THREE.BufferGeometry(),at=(n,a,s)=>g.setAttribute(n,new THREE.Float32BufferAttribute(a,s));at('position',d.p,3);at('normal',d.n,3);if(d.uv.length)at('uv',d.uv,2);g.setIndex(d.i);defs[d.def]={...d,g,e:new THREE.EdgesGeometry(g,30)}}
+const T={pan:'01 Панелі',post:'02 Бічні стійки',shelf:'03 Полиці',desk:'04 Стіл',rail:'05 Рейки',br:'06 Кронштейни',fix:'07 Кріплення',wall:'09 Стіна і підлога'};
+const items=M.inst.map(i=>{const d=defs[i.def],m=new THREE.Mesh(d.g,mat(d)),mx=new THREE.Matrix4().fromArray(i.m);mx.decompose(m.position,m.quaternion,m.scale);
+ m.castShadow=d.tag!==T.wall;m.receiveShadow=true;if(d.tag!==T.wall)m.add(new THREE.LineSegments(d.e,ink));root.add(m);
+ const it={...i,d,mesh:m,base:m.position.clone(),clip:d.name.startsWith('Кліпса')};it.side=/прав/.test(i.name)?1:/лів/.test(i.name)?-1:Math.sign(it.base.x);m.userData.it=it;return it});
+
+// ---------- вузли полиць: номер паза читаємо з висоти кронштейна у файлі
+const groups=[...new Set(items.map(i=>i.grp).filter(Boolean))].map(n=>{const its=items.filter(i=>i.grp===n),b=its.find(i=>i.d.board),br=its.find(i=>i.d.tag===T.br),k=(br.base.z-P.level0)/P.pitch;
+ if(Math.abs(k-Math.round(k))>1e-3)throw Error(n+': кронштейн не на пазу');
+ return{n,title:n.replace(' у зборі',''),board:b,k:Math.round(k),k0:Math.round(k),T:b.d.T,right:b.base.x+b.d.L/2>0,dz:0,out:0,lift:0}});
+const gOf=Object.fromEntries(groups.map(g=>[g.n,g])),level=k=>P.level0+P.pitch*k,topOf=(g,k=g.k)=>level(k)+P.clipUp+g.T,KMAX=P.perRail*P.rails;
+// кронштейн бере пази k і k-1 однієї рейки; його низ (84 мм) не нижче верху сусідньої плити
+const fits=(g,k)=>k>=1&&k<KMAX&&k%P.perRail!==0&&groups.every(o=>o===g||o.right!==g.right||(o.k>g.k?P.pitch*(o.k-k)>=P.brH+P.clipUp+g.T:P.pitch*(k-o.k)>=P.brH+P.clipUp+o.T));
+const step1=(g,dir)=>{for(let k=g.k+dir;k>0&&k<KMAX;k+=dir)if(fits(g,k))return k;return null};
+const reach=g=>{const r=[];for(let k=1;k<KMAX;k++)if(fits(g,k))r.push(k);return r};
+
+// ---------- стан і поза
+const S={mode:'look',ex:0,step:5,st:1,node:0,nt:0,hide:{}};let dirty=true,active=null,sel=null;
+const STEPS=[
+ ['Рейки на стіну','12 рейок у три ряди: по осі системи та на 799 мм від неї. Низ першої рейки — 427,5 мм від підлоги. Кожна рейка тримається на трьох саморізах 4,5×60 з дюбелями.',i=>i.d.tag===T.rail],
+ ['Кріплення Click 2','30 кріплень. Одна половина йде на стіну, друга — на тил панелі за мітками. У моделі вони показані разом.',i=>i.d.tag===T.fix&&!i.clip],
+ ['Панелі','Дві панелі 2000×778 притискаються до Click 2 і стають за 10 мм від стіни. У щілинах між ними видно рейки.',i=>i.d.tag===T.pan],
+ ['Бічні стійки','Кожну стійку спершу склеїти з двох шарів і стягнути саморізами ззаду, потім поставити на Click 2.',i=>i.d.tag===T.post],
+ ['Кронштейни','18 кронштейнів: завести гаки в пази й опустити на 7 мм. Довгі L400 — під стіл, L250 — під полиці.',i=>i.d.tag===T.br],
+ ['Полиці та стіл','Кліпси вже прикручені знизу. Полиця насаджується згори: пластина кронштейна заходить у паз кліпси, носик — у гніздо.',i=>i.clip||(i.d.board&&i.grp)]];
+items.forEach(i=>{i.s=STEPS.findIndex(s=>s[2](i))});
+STEPS.forEach((s,n)=>{const l=items.filter(i=>i.s===n),key=i=>i.grp?gOf[i.grp].k*10+(gOf[i.grp].right?1:0):i.d.tag===T.post?i.side:Math.round(i.base.z/10),u=[...new Set(l.map(key))].sort((a,b)=>a-b);l.forEach(i=>i.ord=u.length>1?u.indexOf(key(i))/(u.length-1):0)});
+const FAR=[500,260,700,700,420,620],UP=[0,0,0,0,7,15];
+const HG=gOf['Полиця 2 права у зборі'],hz=level(HG.k0);
+const seg=(t,a,b)=>ease(clamp((t-a)/(b-a),0,1));
+const NODES=[
+ {t:'Гак у рейці',d:'Кронштейн тримається двома гаками за стінкою рейки. Щоб зняти, його піднімають на 7 мм і тягнуть на себе.',cut:[0,P.xbr],eye:[1075,-150,hz+5],at:[P.xbr,-24,hz-42],mv:(i,t,o)=>{if(i.grp===HG.n){o.z+=7*seg(t,0,.4);o.y-=60*seg(t,.4,1)}}},
+ {t:'Кліпса',d:'Кліпса прикручена знизу до полиці й охоплює пластину кронштейна з двох боків. Полиця знімається рухом угору, без інструмента.',cut:[1,-57],eye:[745,-300,hz-35],at:[779,-57,hz+2],mv:(i,t,o)=>{if(i.grp===HG.n&&i.d.tag!==T.br)o.z+=30*seg(t,0,1)}},
+ {t:'Носик',d:'Носик кронштейна заходить у гніздо глибиною 8 мм. Через це полиця не з’їжджає вперед.',cut:[0,P.xbr],eye:[1040,-330,hz-20],at:[P.xbr,-258,hz+4],mv:(i,t,o)=>{if(i.grp===HG.n&&i.d.tag!==T.br)o.z+=30*seg(t,0,1)}},
+ {t:'Панель на Click 2',d:'Панель стоїть за 10 мм від стіни. Збоку видно рейку у щілині та здвоєну стійку. Знімається рівно на себе.',cut:[2,P.zp+1000],eye:[790,-190,P.zp+1330],at:[775,-28,P.zp+1000],mv:(i,t,o)=>{if(i.d.tag===T.pan&&i.side>0)o.y-=110*seg(t,0,1)}}];
+const EX={[T.rail]:60,[T.fix]:150,[T.pan]:330,[T.post]:330,[T.br]:620,[T.shelf]:900,[T.desk]:900};
+const off=new THREE.Vector3();let caps=[];
+function pose(){
+ for(const i of items){off.set(0,0,0);let vis=true;const tag=i.d.tag,g=i.grp&&gOf[i.grp];
+  if(g){off.z+=g.dz+g.lift;off.y-=g.out}
+  if(S.mode==='look'){vis=!S.hide[tag];const e=S.ex;
+   if(tag!==T.wall){off.y-=e*(i.clip?900:EX[tag]);if(i.clip)off.z+=e*25;if(i.d.board&&g)off.z+=e*75;if(tag===T.post)off.x+=e*170*i.side;if(tag===T.pan)off.x+=e*45*i.side;if(g)off.x+=e*70*(g.right?1:-1)}}
+  if(S.mode==='build'&&i.s>=0){if(i.s>S.step)vis=false;else if(i.s===S.step){const p=clamp(S.st*1.6-i.ord*.6,0,1);vis=p>0;off.y-=FAR[i.s]*(1-ease(clamp(p/.78,0,1)));off.z+=UP[i.s]*(1-ease(clamp((p-.78)/.22,0,1)))}}
+  if(S.mode==='node')NODES[S.node].mv(i,S.nt,off);
+  i.mesh.visible=vis;i.mesh.position.copy(i.base).add(off)}
+ for(const c of caps)c.m.position.copy(c.it.mesh.position);
+ dirty=true}
+
+// ---------- анімація
+const tw=new Map();
+function tween(key,ms,f,done){if(calm||ms<=0){tw.delete(key);f(1);pose();done?.();return}tw.set(key,{t0:null,ms,f,done});dirty=true}
+function tick(now){let moved=false;for(const[k,a]of[...tw]){if(tw.get(k)!==a)continue;a.t0??=now;const t=clamp((now-a.t0)/a.ms,0,1);a.f(t);moved=true;if(t>=1){if(tw.get(k)===a)tw.delete(k);a.done?.()}}
+ if(moved)pose();ctl.update();if(dirty){dirty=false;place();R.render(scene,cam)}}
+ctl.addEventListener('change',()=>dirty=true);
+let flown=null;
+function fly(eye,at,fov=35,ms=900){flown=[eye,at,fov];const a=cam.aspect,wide=S.mode==='node'?1:1.15,k=a<wide?wide/a:1,t1=V(...at),e1=V(...eye).sub(t1).multiplyScalar(k).add(t1),e0=cam.position.clone(),t0=ctl.target.clone(),f0=cam.fov;
+ tween('cam',ms,t=>{const q=ease(t);cam.position.lerpVectors(e0,e1,q);ctl.target.lerpVectors(t0,t1,q);cam.fov=f0+(fov-f0)*q;cam.updateProjectionMatrix()})}
+ctl.addEventListener('start',()=>{tw.delete('cam');flown=null});
+const CAMS={'Загальний':[[-2300,-4300,1900],[0,0,1260],35],'Як на фото':[[1050,-2350,1530],[-130,0,1290],58],'Спереду':[[0,-5200,1290],[0,0,1290],32],'Знизу':[[-300,-1700,300],[230,-200,900],48],'За панелями':[[2300,-2300,2300],[100,-20,1400],38]};
+
+// ---------- мітка висоти біля полиці
+const tagEl=$('#tag'),pv=new THREE.Vector3();
+function place(){const g=S.mode==='move'&&active;tagEl.hidden=!g;if(!g)return;const b=g.board;pv.set(b.d.L/2,0,b.d.T).applyQuaternion(b.mesh.quaternion).add(b.mesh.position);root.updateMatrixWorld();cam.updateMatrixWorld();root.localToWorld(pv).project(cam);
+ tagEl.textContent=mm(g.ghost!=null?topOf(g,g.ghost):topOf(g))+' мм від підлоги';const w=canvas.clientWidth,h=canvas.clientHeight;tagEl.style.transform=`translate(${clamp((pv.x+1)/2*w-tagEl.offsetWidth/2,6,w-tagEl.offsetWidth-6)}px,${clamp((1-pv.y)/2*h+18,6,h-40)}px)`}
+
+// ---------- полиці
+function moveTo(g,k){if(k==null||!fits(g,k))return;const z0=g.dz,o0=g.out,l0=g.lift,held=o0>1,z1=(k-g.k0)*P.pitch;g.k=k;active=g;list();
+ tween('g'+g.n,held?520:1250,t=>{const up=held?l0:7*seg(t,0,.18),pull=held?o0:45*seg(t,.14,.38),go=held?seg(t,0,.4):seg(t,.34,.68),push=held?seg(t,.35,.75):seg(t,.66,.86),sit=held?seg(t,.75,1):seg(t,.86,1);
+  g.lift=up*(1-sit);g.out=pull*(1-push);g.dz=z0+(z1-z0)*go})}
+function list(){$('#shelves').innerHTML=[...groups].sort((a,b)=>topOf(b)-topOf(a)||a.right-b.right).map(g=>{const n=groups.indexOf(g),u=step1(g,1),d=step1(g,-1);
+ return`<div class="shelf" aria-current="${g===active}"><button class="n" data-g="${n}"><b>${esc(g.title)}</b><span>верх ${mm(topOf(g))} мм, паз ${g.k}</span></button><button class="a" data-g="${n}" data-d="1" ${u?'':'disabled'} aria-label="${esc(g.title)}: вище">▲</button><button class="a" data-g="${n}" data-d="-1" ${d?'':'disabled'} aria-label="${esc(g.title)}: нижче">▼</button></div>`}).join('');dirty=true}
+$('#shelves').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=groups[b.dataset.g],d=+b.dataset.d;if(d){if(tw.has('g'+g.n))return;moveTo(g,step1(g,d));$(`#shelves [data-g="${b.dataset.g}"][data-d="${d}"]`)?.focus()}else{active=g;list()}};
+$('#reset').onclick=()=>{active=null;for(const g of groups){g.k=g.k0;const z=g.dz;if(z)tween('g'+g.n,1250,t=>{g.lift=7*seg(t,0,.18)*(1-seg(t,.86,1));g.out=45*seg(t,.14,.38)*(1-seg(t,.66,.86));g.dz=z*(1-seg(t,.34,.68))})}list()};
+$('#copy').onclick=async e=>{const b=e.currentTarget,s=[...groups].sort((a,b)=>topOf(a)-topOf(b)).map(g=>`${g.title}: верх ${mm(topOf(g))} мм, паз ${g.k}`).join('\n');try{await navigator.clipboard.writeText(s);b.textContent='Скопійовано'}catch{b.textContent='Браузер не дозволив'}setTimeout(()=>b.textContent='Скопіювати висоти',1800)};
+
+// ---------- вказівник: клік = картка, тягнути полицю = перестановка
+const ray=new THREE.Raycaster(),pt=new THREE.Vector2();let down=null;
+const aim=e=>{const r=canvas.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(pt,cam)};
+function hit(e){aim(e);return ray.intersectObjects(items.filter(i=>i.mesh.visible&&i.mesh.material.opacity>.5).map(i=>i.mesh),false)[0]}
+canvas.addEventListener('pointerdown',e=>{if(e.button||!e.isPrimary)return;const h=hit(e),it=h?.object.userData.it;down={x:e.clientX,y:e.clientY,it};
+ if(S.mode==='move'&&it?.grp&&!tw.has('g'+it.grp)){const g=gOf[it.grp];active=g;down.g=g;down.r=reach(g);down.z=g.dz;down.pl=new THREE.Plane().setFromNormalAndCoplanarPoint(new THREE.Vector3(cam.position.x-h.point.x,0,cam.position.z-h.point.z).normalize(),h.point);down.h=h.point.y;ctl.enabled=false;canvas.setPointerCapture(e.pointerId);list()}},true);
+canvas.addEventListener('pointermove',e=>{if(!down?.g){if(!down&&S.mode==='move'&&e.pointerType==='mouse')canvas.style.cursor=hit(e)?.object.userData.it.grp?'grab':'';return}
+ if(!down.mv&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<4)return;aim(e);const q=ray.ray.intersectPlane(down.pl,new THREE.Vector3());if(!q)return;down.mv=true;canvas.style.cursor='grabbing';
+ const g=down.g,r=down.r,z=clamp(down.z+(q.y-down.h)*1000,(r[0]-g.k0)*P.pitch,(r.at(-1)-g.k0)*P.pitch);g.dz=z;g.out=45;g.lift=7;g.ghost=r.reduce((a,k)=>Math.abs((k-g.k0)*P.pitch-z)<Math.abs((a-g.k0)*P.pitch-z)?k:a);pose()});
+function up(e){const d=down;down=null;ctl.enabled=true;canvas.style.cursor='';if(!d)return;if(d.g){const k=d.g.ghost;d.g.ghost=null;if(d.mv)moveTo(d.g,k);return}
+ if(e.type==='pointerup'&&S.mode==='look'&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<5)choose(d.it&&d.it.d.tag!==T.wall?d.it:null)}
+canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
+
+function choose(it){if(sel){sel.mesh.material.dispose();sel.mesh.material=mat(sel.d)}sel=it;if(it){const m=mat(it.d),c=m.clone();c.onBeforeCompile=m.onBeforeCompile;c.emissive=new THREE.Color(0x2447d6);c.emissiveIntensity=.42;it.mesh.material=c}card();dirty=true}
+function card(){if(!sel){$('#card').innerHTML='<p class="soft">Клацніть деталь на моделі, щоб побачити її розмір, крайку й отвори.</p>';return}
+ const d=sel.d,n=items.filter(i=>i.def===sel.def).length,r=[];if(d.board){r.push(['Розмір',`${mm(d.L)} × ${mm(d.W)} × ${mm(d.T)} мм`],['Плита','ДСП Egger H3702 ST10'],['Крайка',d.edge]);if(d.ops)r.push(['Обробка',d.ops]);const c={};d.drill.forEach(q=>{const k=`Ø${mm(q.d)}×${mm(q.dep)}, ${q.side}`;c[k]=(c[k]||0)+1});const t=Object.entries(c).map(([k,v])=>`${v} шт. ${k}`);if(t.length)r.push(['Отвори',t.join('; ')])}else if(d.desc)r.push(['Опис',d.desc]);r.push(['Усього',n+' шт.']);
+ $('#card').innerHTML=`<h2>${esc(d.board?sel.name:d.name)}</h2><dl>${r.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`}
+
+// ---------- огляд
+$('#cams').innerHTML=Object.keys(CAMS).map(k=>`<button data-c="${k}">${k}</button>`).join('');
+const see=v=>{for(const[k,m]of Object.entries(mats))if(k.endsWith(T.pan)||k.endsWith(T.post)){m.transparent=v;m.opacity=v?.22:1;m.depthWrite=!v;m.needsUpdate=true}dirty=true};
+$('#layers').innerHTML=`<label><input type="checkbox" id="ghost">Прозорі панелі</label>`+[['Панелі',T.pan],['Стійки',T.post],['Полиці',T.shelf],['Стіл',T.desk],['Рейки',T.rail],['Кронштейни',T.br],['Кріплення',T.fix],['Стіна',T.wall]].map(([a,b])=>`<label><input type="checkbox" data-t="${b}" checked>${a}</label>`).join('');
+$('#layers').onchange=e=>{if(e.target.id==='ghost'){choose(null);see(e.target.checked)}else{S.hide[e.target.dataset.t]=!e.target.checked;pose()}};
+$('#cams').onclick=e=>{const k=e.target.dataset.c;if(!k)return;fly(...CAMS[k]);if(k==='За панелями'&&!$('#ghost').checked){$('#ghost').checked=true;choose(null);see(true)}};
+$('#explode').oninput=e=>{const a=S.ex,b=e.target.value/100;tween('ex',180,t=>S.ex=a+(b-a)*t)};
+
+// ---------- монтаж
+let auto=false;
+function steps(){$('#steps').innerHTML=STEPS.map((s,n)=>`<li class="${n<S.step?'done':''}"><button data-s="${n}" ${n===S.step?'aria-current="step"':''}><i></i>${s[0]}</button></li>`).join('');$('#st').textContent=STEPS[S.step][0];$('#sd').textContent=STEPS[S.step][1];$('#prev').disabled=S.step===0;$('#next').disabled=S.step===STEPS.length-1;$('#play').textContent=auto?'Зупинити':'Показати все'}
+function go(n,then){S.step=clamp(n,0,STEPS.length-1);S.st=0;steps();pose();tween('step',[1700,1500,1500,1500,2200,3200][S.step],t=>S.st=t,then)}
+const stop=()=>{auto=false;tw.delete('wait')};
+const chain=n=>go(n,()=>{if(!auto)return;if(n<STEPS.length-1)tween('wait',calm?0:700,()=>{},()=>auto&&chain(n+1));else{auto=false;steps()}});
+$('#steps').onclick=e=>{const b=e.target.closest('button');if(b){stop();go(+b.dataset.s)}};$('#prev').onclick=()=>{stop();go(S.step-1)};$('#next').onclick=()=>{stop();go(S.step+1)};
+$('#play').onclick=()=>{if(auto){stop();tw.delete('step');S.st=1;steps();pose()}else{auto=true;chain(0)}};
+
+// ---------- вузли
+$('#nodes').innerHTML=NODES.map((n,i)=>`<button data-n="${i}">${n.t}</button>`).join('');
+// точний зріз: перетин трикутників деталі з площиною → контури → заливка. Рух у вузлах іде вздовж площини, тому зріз рухається разом із деталлю
+const capInk=new THREE.LineBasicMaterial({color:0x0d0a08}),capMat={};
+function slice(it,ax,at){const q=it.mesh.geometry,p=q.attributes.position,ix=q.index.array,a=new THREE.Vector3(),next=new Map(),key=v=>v[0].toFixed(2)+'|'+v[1].toFixed(2),W=[];
+ for(let i=0;i<p.count;i++){a.fromBufferAttribute(p,i).applyQuaternion(it.mesh.quaternion).add(it.base);W.push([a.x,a.y,a.z])}
+ const c=at+.0007,[u,v]=[[1,2],[2,0],[0,1]][ax];let n=0;
+ for(let i=0;i<ix.length;i+=3){const t=[W[ix[i]],W[ix[i+1]],W[ix[i+2]]],cut=[];let from=null,to=null;
+  for(let e=0;e<3;e++){const A=t[e],B=t[(e+1)%3],da=A[ax]-c,db=B[ax]-c;if(da<0===db<0)continue;const k=da/(da-db),r=[A[u]+(B[u]-A[u])*k,A[v]+(B[v]-A[v])*k];if(da<0)from=r;else to=r}
+  if(from&&to&&key(from)!==key(to)){next.set(key(from),[from,to]);n++}}
+ const loops=[];while(next.size){let[k,[st,to]]=next.entries().next().value;const l=[];while(true){next.delete(k);l.push(new THREE.Vector2(...st));k=key(to);const nx=next.get(k);if(!nx)break;[st,to]=nx}if(l.length>2)loops.push(l)}
+ if(!loops.length)return null;
+ const inside=(pt,l)=>{let r=false;for(let i=0,j=l.length-1;i<l.length;j=i++)if(l[i].y>pt.y!==l[j].y>pt.y&&pt.x<(l[j].x-l[i].x)*(pt.y-l[i].y)/(l[j].y-l[i].y)+l[i].x)r=!r;return r};
+ const deep=loops.map((l,i)=>loops.filter((o,j)=>j!==i&&inside(l[0],o)).length),shapes=[],lines=[];
+ loops.forEach((l,i)=>{if(deep[i]%2===0){const sh=new THREE.Shape(l);loops.forEach((h,j)=>{if(deep[j]===deep[i]+1&&inside(h[0],l))sh.holes.push(new THREE.Path(h))});shapes.push(sh)}l.forEach((a,j)=>{const b=l[(j+1)%l.length];lines.push(a.x,a.y,0,b.x,b.y,0)})});
+ const g=new THREE.ShapeGeometry(shapes),lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(lines,3));
+ for(const z of[g,lg]){const o=z.attributes.position;for(let i=0;i<o.count;i++){const w=[0,0,0];w[u]=o.getX(i);w[v]=o.getY(i);w[ax]=at;o.setXYZ(i,w[0]-it.base.x,w[1]-it.base.y,w[2]-it.base.z)}}
+ const col=it.d.name.startsWith('Рейка')?0x8e9096:look[it.d.mat][1],m=new THREE.Mesh(g,capMat[col]??=new THREE.MeshBasicMaterial({color:col,side:THREE.DoubleSide,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-4}));
+ m.add(new THREE.LineSegments(lg,capInk));root.add(m);return{it,m}}
+function cutAll(N){for(const c of caps){root.remove(c.m);c.m.geometry.dispose();c.m.children[0].geometry.dispose()}caps=[];if(!N)return;const[ax,at]=N.cut;for(const i of items){const c=slice(i,ax,at);if(c)caps.push(c)}}
+const setNt=v=>{S.nt=v;$('#nr').value=v*100};
+function node(n){S.node=n;const N=NODES[n];$$('#nodes button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n));$('#nt').textContent=N.t;$('#nd').textContent=N.d;tw.delete('node');setNt(0);const[ax,at]=N.cut;R.clippingPlanes=[[new THREE.Vector3(-1,0,0),at/1000],[new THREE.Vector3(0,0,-1),-at/1000],[new THREE.Vector3(0,-1,0),at/1000]].filter((_,i)=>i===ax).map(([n,d])=>new THREE.Plane(n,d+2e-6));cutAll(N);pose();fly(N.eye,N.at,32,700);if(!calm)playNode(800)}
+function playNode(w=0){if(calm){setNt(S.nt>.5?0:1);pose();return}tween('node',3600+w,t=>{const s=clamp((t*(3600+w)-w)/3600,0,1);setNt(s<.42?s/.42:s<.58?1:1-(s-.58)/.42)})}
+$('#nodes').onclick=e=>{const n=e.target.dataset.n;if(n)node(+n)};$('#np').onclick=()=>playNode();$('#nr').oninput=e=>{tw.delete('node');S.nt=e.target.value/100;pose()};
+
+// ---------- режими
+const HINT={look:'Тягніть, щоб обертати. Коліщатко — масштаб. Клік по деталі — її дані.',move:'Тягніть полицю вгору чи вниз. Порожнє місце — обертання.',build:'Стрілки ← → перемикають кроки.',node:'Обертайте й наближайте розріз.'};
+function mode(m){stop();tw.clear();down=null;ctl.enabled=true;choose(null);
+ for(const g of groups){if(m==='build'||m==='node')g.k=g.k0;g.out=g.lift=0;g.dz=(g.k-g.k0)*P.pitch;g.ghost=null}   // монтаж і розрізи показують проєктне положення
+ S.mode=m;R.clippingPlanes=[];cutAll(null);$$('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));$$('section').forEach(s=>s.hidden=s.id!=='s-'+m);$('#hint').textContent=HINT[m];$('aside').scrollTop=0;
+ see(m==='look'&&$('#ghost').checked);for(const k in mats)if(k.endsWith(T.wall)){mats[k].side=m==='node'?THREE.DoubleSide:THREE.FrontSide;mats[k].needsUpdate=true}
+ if(m==='look')fly(...CAMS['Загальний']);
+ if(m==='move'){active=HG;list();fly([-900,-4300,1750],[0,0,1330],35)}
+ if(m==='build'){fly([-2300,-4000,1900],[0,-60,1260],35);go(0)}
+ if(m==='node')node(0);pose()}
+$('#modes').onclick=e=>{const m=e.target.dataset.m;if(m)mode(m)};
+addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(S.mode==='build'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();stop();go(S.step+(e.key==='ArrowRight'?1:-1))}
+ if(S.mode==='move'&&active&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();if(!tw.has('g'+active.n))moveTo(active,step1(active,e.key==='ArrowUp'?1:-1))}});
+
+function size(){const w=$('#view').clientWidth,h=$('#view').clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(flown&&!tw.has('cam'))fly(...flown,0);dirty=true}
+new ResizeObserver(size).observe($('#view'));
+$('#size').textContent=`${mm(P.W)} × ${mm(P.H)} мм, ${items.filter(i=>i.d.tag!==T.wall).length} деталей. Геометрію взято з файлу SketchUp.`;
+size();cam.position.copy(V(-2300,-4300,1900));ctl.target.copy(V(0,0,1260));mode('look');msg.hidden=true;R.setAnimationLoop(tick);
+window.viewer={S,caps:()=>caps,items,groups,gOf,fits,reach,step1,moveTo,topOf,mode,node,go,pose,tw,cam,ctl,R,scene,THREE,draw:()=>{ctl.update();dirty=false;place();R.render(scene,cam)},skip:()=>{for(let n=0;n<40&&tw.size;n++)for(const[k,a]of[...tw]){tw.delete(k);a.f(1);a.done?.()}pose()}};
+}catch(e){console.error(e);msg.hidden=false;msg.textContent='Модель не відкрилась: '+e.message+'. Потрібен інтернет (бібліотека three.js) і WebGL у браузері.'}
+</script></body></html>
