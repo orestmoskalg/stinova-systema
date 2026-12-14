@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кошторис настінної системи</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;background:var(--panel);border-radius:14px;padding:28px;margin:24px 0 36px}
+#total{font-size:clamp(34px,6vw,54px);line-height:1.05;font-weight:700;letter-spacing:-.02em;display:block;margin:4px 0 18px}
+.parts{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;margin:0}.parts dd{margin:0;text-align:end;font-weight:600}
+fieldset{border:0;margin:0 0 20px;padding:0}legend{font-weight:600;padding:0;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg label{position:relative;cursor:pointer}.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:block;background:var(--fill);border-radius:8px;padding:9px 15px;font-weight:500}.seg input:checked+span{background:var(--ink);color:var(--panel)}.seg input:focus-visible+span{outline:2px solid var(--hit);outline-offset:2px}
+.seg+p{margin-top:8px;font-size:15px}
+section{margin-bottom:36px}.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:10px}.head .num{font-size:19px;font-weight:700}
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:14px;overflow:hidden}
+th,td{padding:11px 14px;text-align:end;border-top:1px solid var(--line);vertical-align:top}thead th{border:0;font-weight:500;font-size:14px;color:var(--soft)}
+th:first-child,td:first-child{text-align:start;padding-inline-start:22px}td:last-child,th:last-child{padding-inline-end:22px;font-weight:600}
+td small{display:block;font-size:14px;color:var(--soft)}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 48px}.notes h3{font-size:17px;margin:0 0 4px}
+@media(max-width:760px){.top,.notes{grid-template-columns:minmax(0,1fr)}.top{padding:20px}
+thead{display:none}table,tbody{display:block}tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 16px;border-top:1px solid var(--line)}tbody tr:first-child{border:0}
+td,td:first-child,td:last-child{display:block;border:0;padding:0}td:first-child{grid-column:1/-1}td.q{text-align:start}td.p{display:none}td.q::after{content:' × ' attr(data-p)}}
+@media print{.bar{display:none}body.page{background:#fff}}
+</style></head><body class="page">
+<header class="bar"><b>Настінна система</b><nav><a href="./">3D</a><a href="kreslennia.html">Креслення</a><a href="koshtorys.html" aria-current="page">Кошторис</a></nav></header>
+<main>
+<h1>Скільки коштує система у ВіЯр</h1>
+<p class="soft">Система 1728 × 2000 мм: панелі, шість полиць, книжкова полиця і стіл. Ціни з viyar.ua для Львова, <span id="date"></span>.</p>
+<div class="top"><div><span class="soft">Усього</span><output id="total" class="num"></output><dl class="parts" id="parts"></dl></div>
+<div><fieldset><legend>Ціна послуг</legend><div class="seg"><label><input type="radio" name="pr" value="p" checked><span>Звичайна</span></label><label><input type="radio" name="pr" value="pro"><span>ViyarPro</span></label></div><p class="soft">ViyarPro діє, якщо оформити замовлення самому на сайті.</p></fieldset>
+<fieldset><legend>Кронштейни</legend><div class="seg"><label><input type="radio" name="br" value="black" checked><span>Чорні</span></label><label><input type="radio" name="br" value="silver"><span>Срібні під фарбу</span></label></div><p class="soft" id="brn"></p></fieldset></div></div>
+<div id="groups"></div>
+<section><div class="head"><h2>Що уточнити й докупити</h2></div><div class="notes">
+<div><h3>Не входить у суму</h3><p>Доставка, кріплення до стіни, монтаж. Доставка фурнітури по Львову коштує 150 грн, доставку деталей рахує кол-центр. Самовивіз: Липинського 50а або Луганська 6.</p></div>
+<div><h3>Кріплення до стіни</h3><p>66 саморізів 4,5×60 з дюбелями Ø6: 36 на рейки, 30 на Click 2. На сайті ВіЯр їх не знайдено. Дрібні саморізи 3,5×16 і 3,5×30 коштують кілька десятків гривень.</p></div>
+<div><h3>Порізка — оцінка</h3><p>56 метрів пораховано за розкроєм на два листи. ВіЯр рахує за своїм, тож сума може трохи змінитися.</p></div>
+<div><h3>Отвір Ø15 на торець</h3><p>Таких дев’ять. Якщо ВіЯр порахує їх як торцеве фрезерування по 132 грн, вийде до 1 100 грн більше. Запитати в менеджера.</p></div>
+<div><h3>Чорні кронштейни</h3><p>У Львові їх немає. У Рівному (Київська 106) є обидва розміри з 18.12. L250 — розпродаж, тому підтвердити, що є 14 штук.</p></div>
+<div><h3>Розміри</h3><p>Зняті з фото. Перед замовленням звірити зі стіною. Мітки Ø2 під саморізи роблять вручну під час монтажу, у суму вони не входять.</p></div>
+</div></section>
+</main>
+<script src="cost.js"></script>
+<script>
+const $=s=>document.querySelector(s),f=(v,d=2)=>v.toLocaleString('uk-UA',{minimumFractionDigits:d,maximumFractionDigits:d}),r2=v=>Math.round(v*100+1e-6)/100;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function draw(){const pr=$('[name=pr]:checked').value,br=$('[name=br]:checked').value;let tot=0,parts='',html='';
+for(const g of COST.groups){let s=0,rows='';for(const r of g.rows){if(r.b&&r.b!==br)continue;const p=pr==='pro'&&r.pro||r.p,v=r2(p*r.q);s+=v;const q=r.q.toLocaleString('uk-UA')+' '+r.e;
+rows+=`<tr><td>${esc(r.n)}<small><a href="https://viyar.ua/ua/catalog/${r.u}/" target="_blank" rel="noopener">код ${r.c}</a>${r.w?', '+esc(r.w):''}</small></td><td class="q num" data-p="${f(p)} грн">${q}</td><td class="p num">${f(p)}</td><td class="num">${f(v)}</td></tr>`}
+s=r2(s);tot+=s;parts+=`<dt>${g.t}</dt><dd class="num">${f(s)}</dd>`;
+html+=`<section><div class="head"><h2>${g.t}</h2><span class="num">${f(s)} грн</span></div><table><thead><tr><th scope="col">Позиція</th><th scope="col">Кількість</th><th scope="col">Ціна, грн</th><th scope="col">Сума, грн</th></tr></thead><tbody>${rows}</tbody></table></section>`}
+$('#total').textContent=f(r2(tot))+' грн';$('#parts').innerHTML=parts;$('#groups').innerHTML=html;
+$('#brn').textContent=br==='black'?'Фарбувати нічого не треба, але їх везуть з Рівного.':'Є у Львові й дешевші, але всі 18 треба пофарбувати в чорний. Фарба в суму не входить.'}
+$('#date').textContent=COST.date;document.querySelectorAll('input').forEach(i=>i.addEventListener('change',draw));draw();
+</script></body></html>

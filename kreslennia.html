@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Креслення настінної системи</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.lead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px;margin-bottom:20px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 28px}.toc a{font-size:15px;padding:7px 12px;background:var(--panel)}
+figure{margin:0 0 28px;scroll-margin-top:72px}.scroll{overflow-x:auto;border-radius:8px}
+.scroll svg{display:block;width:100%;min-width:860px;height:auto;font-family:Onest,"Segoe UI",sans-serif;font-size:3.1px;fill:#1d1a17}
+svg .paper{fill:#fff}svg .b{fill:#fff;stroke:#1d1a17;stroke-width:.3}svg .dk{fill:#d9c3ac}svg .bk{fill:#1d1a17;stroke:#1d1a17;stroke-width:.1}svg .br{fill:#2f52c8;stroke:#1d3791;stroke-width:.15}svg .cl{fill:#c9d4f7}
+svg .hat{stroke:#1d1a17;stroke-width:.3}svg .ha{stroke:#a58a6f;stroke-width:.3}svg .off{fill:#eee9e3;stroke:#1d1a17;stroke-width:.3}
+svg .d{stroke:#6d655e;stroke-width:.15}svg .k{stroke:#1d1a17;stroke-width:.35}svg .g{stroke:#c9c3bc;stroke-width:.15}svg .no{fill:none;stroke-width:.25}svg .ax{stroke:#6d655e;stroke-width:.15;stroke-dasharray:4 1 .8 1}svg .hd{stroke:#1d1a17;stroke-width:.2;stroke-dasharray:1.6 .8}svg .r{stroke:#c3321f;stroke-width:.45}
+svg .m{text-anchor:middle}svg .e{text-anchor:end}svg .h{font-weight:600;font-size:3.6px}svg .s{font-size:2.8px;fill:#5d554e}svg .lt{font-size:2.3px}svg .t{font-size:4.6px;font-weight:700}svg .n{font-weight:700}svg .bg{font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:1.2}
+@page{size:A4 landscape;margin:0}
+@media print{.page .bar,.lead,.toc,main>p{display:none}body.page{background:#fff}.page main{padding:0;max-width:none}figure{margin:0}figure+figure{break-before:page}.scroll{overflow:hidden;border-radius:0}.scroll svg{width:100%;height:209mm;min-width:0}}
+</style></head><body class="page">
+<header class="bar"><b>Настінна система</b><nav><a href="./">3D</a><a href="kreslennia.html" aria-current="page">Креслення</a><a href="koshtorys.html">Кошторис</a></nav></header>
+<main><div class="lead"><div><h1>Креслення</h1><p class="soft">Аркуші A4 у масштабі, побудовані з тієї самої моделі, що й 3D. Розміри зняті з фото: перед роботою звірити зі стіною.</p></div><a class="btn" href="kreslennia.pdf">Завантажити PDF</a></div>
+<p class="soft">Таблиці деталей для ViyarPro, розміри пильні: <a href="ViyarPro_DSP18.csv" download>ДСП 18</a>, <a href="ViyarPro_zshyvka36.csv" download>зшивка 36</a>.</p>
+<nav class="toc" id="toc" aria-label="Аркуші"></nav><div id="sheets">Малюю аркуші…</div></main>
+<script src="data.js"></script><script src="kreslennia.js"></script>
+<script>const q=s=>document.getElementById(s);q('sheets').innerHTML=SHEETS.map((s,i)=>`<figure id="a${i+1}"><div class="scroll" tabindex="0" role="group" aria-label="Аркуш ${i+1}">${s.svg}</div></figure>`).join('');q('toc').innerHTML=SHEETS.map((s,i)=>`<a class="btn" href="#a${i+1}">${i+1}. ${s.title}</a>`).join('');if(location.hash)document.querySelector(location.hash)?.scrollIntoView()</script>
+</body></html>

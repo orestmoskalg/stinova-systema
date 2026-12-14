@@ -1,0 +1,22 @@
+/* Спільне для трьох сторінок: кольори, верхня смуга, сторінки з текстом */
+:root{color-scheme:light dark;--bg:light-dark(#d5d3cf,#171513);--panel:light-dark(#ffffff,#24201d);--ink:light-dark(#1f1a16,#f2eeea);--soft:light-dark(#645b53,#b5aaa0);--line:light-dark(#dedad5,#3d3631);--hit:light-dark(#2447d6,#a3b4ff);--onhit:light-dark(#ffffff,#141a38);--fill:light-dark(#f1efec,#312b27)}
+.bar{background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px 24px;padding:8px 22px;font:16px/1.4 Onest,"Segoe UI",system-ui,sans-serif}
+.bar b{font-weight:700}
+.bar nav{display:flex;gap:4px;background:none;padding:0;margin-inline-start:auto}
+.bar a{color:var(--ink);text-decoration:none;padding:7px 14px;border-radius:8px;font-weight:500}
+.bar a:hover{background:var(--fill)}
+.bar a[aria-current]{background:var(--ink);color:var(--panel)}
+.bar a:focus-visible,.page a:focus-visible,.page button:focus-visible{outline:2px solid var(--hit);outline-offset:2px}
+@media(max-width:560px){.bar{padding:6px 10px}.bar b{display:none}.bar nav{margin:0;width:100%}.bar a{flex:1;text-align:center;padding:8px 6px}}
+body.page{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,"Segoe UI",system-ui,sans-serif}
+.page *{box-sizing:border-box;min-width:0}
+.page .bar{position:sticky;top:0;z-index:5}
+.page main{max-width:1180px;margin:0 auto;padding:32px 22px 64px}
+.page h1{font-size:32px;line-height:1.15;margin:0 0 8px;letter-spacing:-.015em;text-wrap:balance}
+.page h2{font-size:21px;line-height:1.25;margin:0}
+.page p{margin:0;max-width:68ch}
+.page a{color:var(--hit)}.page .bar a{color:var(--ink)}.page .bar a[aria-current]{color:var(--panel)}
+.soft{color:var(--soft)}
+.page button,.btn{font:inherit;font-weight:500;color:var(--ink);background:var(--fill);border:0;border-radius:8px;padding:9px 15px;cursor:pointer;text-decoration:none;display:inline-block}
+.page a.btn{color:var(--ink)}
+@media(max-width:560px){.page main{padding:22px 12px 48px}.page h1{font-size:26px}}
