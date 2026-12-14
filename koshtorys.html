@@ -6,8 +6,9 @@
 <style>
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;background:var(--panel);border-radius:14px;padding:28px;margin:24px 0 36px}
-#total{font-size:clamp(34px,6vw,54px);line-height:1.05;font-weight:700;letter-spacing:-.02em;display:block;margin:4px 0 18px}
-.parts{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;margin:0}.parts dd{margin:0;text-align:end;font-weight:600}
+#total{font-size:clamp(34px,6vw,54px);line-height:1.05;font-weight:700;letter-spacing:-.02em;display:block;margin:4px 0 6px}
+#eur{display:block;font-size:24px;font-weight:600}#eurn{font-size:15px;margin:2px 0 18px}
+.parts{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;margin:0}.parts dd{margin:0;text-align:end;font-weight:600}.parts small{display:inline-block;min-width:84px;font-size:15px;font-weight:400;color:var(--soft)}
 fieldset{border:0;margin:0 0 20px;padding:0}legend{font-weight:600;padding:0;margin-bottom:8px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}.seg label{position:relative;cursor:pointer}.seg input{position:absolute;opacity:0;inset:0}
 .seg span{display:block;background:var(--fill);border-radius:8px;padding:9px 15px;font-weight:500}.seg input:checked+span{background:var(--ink);color:var(--panel)}.seg input:focus-visible+span{outline:2px solid var(--hit);outline-offset:2px}
@@ -27,7 +28,7 @@ td,td:first-child,td:last-child{display:block;border:0;padding:0}td:first-child{
 <main>
 <h1>Скільки коштує система у ВіЯр</h1>
 <p class="soft">Система 1728 × 2000 мм: панелі, шість полиць, книжкова полиця і стіл. Ціни з viyar.ua для Львова, <span id="date"></span>.</p>
-<div class="top"><div><span class="soft">Усього</span><output id="total" class="num"></output><dl class="parts" id="parts"></dl></div>
+<div class="top"><div><span class="soft">Усього</span><output id="total" class="num"></output><output id="eur" class="num"></output><p class="soft" id="eurn"></p><dl class="parts" id="parts"></dl></div>
 <div><fieldset><legend>Ціна послуг</legend><div class="seg"><label><input type="radio" name="pr" value="p" checked><span>Звичайна</span></label><label><input type="radio" name="pr" value="pro"><span>ViyarPro</span></label></div><p class="soft">ViyarPro діє, якщо оформити замовлення самому на сайті.</p></fieldset>
 <fieldset><legend>Кронштейни</legend><div class="seg"><label><input type="radio" name="br" value="black" checked><span>Чорні</span></label><label><input type="radio" name="br" value="silver"><span>Срібні під фарбу</span></label></div><p class="soft" id="brn"></p></fieldset></div></div>
 <div id="groups"></div>
@@ -47,9 +48,9 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 function draw(){const pr=$('[name=pr]:checked').value,br=$('[name=br]:checked').value;let tot=0,parts='',html='';
 for(const g of COST.groups){let s=0,rows='';for(const r of g.rows){if(r.b&&r.b!==br)continue;const p=pr==='pro'&&r.pro||r.p,v=r2(p*r.q);s+=v;const q=r.q.toLocaleString('uk-UA')+' '+r.e;
 rows+=`<tr><td>${esc(r.n)}<small><a href="https://viyar.ua/ua/catalog/${r.u}/" target="_blank" rel="noopener">код ${r.c}</a>${r.w?', '+esc(r.w):''}</small></td><td class="q num" data-p="${f(p)} грн">${q}</td><td class="p num">${f(p)}</td><td class="num">${f(v)}</td></tr>`}
-s=r2(s);tot+=s;parts+=`<dt>${g.t}</dt><dd class="num">${f(s)}</dd>`;
+s=r2(s);tot+=s;parts+=`<dt>${g.t}</dt><dd class="num">${f(s)} грн <small>≈ ${f(s/COST.eur)} €</small></dd>`;
 html+=`<section><div class="head"><h2>${g.t}</h2><span class="num">${f(s)} грн</span></div><table><thead><tr><th scope="col">Позиція</th><th scope="col">Кількість</th><th scope="col">Ціна, грн</th><th scope="col">Сума, грн</th></tr></thead><tbody>${rows}</tbody></table></section>`}
-$('#total').textContent=f(r2(tot))+' грн';$('#parts').innerHTML=parts;$('#groups').innerHTML=html;
+$('#total').textContent=f(r2(tot))+' грн';$('#eur').textContent='≈ '+f(r2(tot)/COST.eur)+' €';$('#parts').innerHTML=parts;$('#groups').innerHTML=html;
 $('#brn').textContent=br==='black'?'Фарбувати нічого не треба, але їх везуть з Рівного.':'Є у Львові й дешевші, але всі 18 треба пофарбувати в чорний. Фарба в суму не входить.'}
-$('#date').textContent=COST.date;document.querySelectorAll('input').forEach(i=>i.addEventListener('change',draw));draw();
+$('#date').textContent=COST.date;$('#eurn').textContent=`За курсом НБУ на ${COST.date}: ${f(COST.eur,4)} грн за євро. ВіЯр приймає гривні, тож банк може порахувати за своїм курсом.`;document.querySelectorAll('input').forEach(i=>i.addEventListener('change',draw));draw();
 </script></body></html>
