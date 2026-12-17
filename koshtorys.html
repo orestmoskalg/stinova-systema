@@ -1,91 +1,56 @@
-<!-- DARK_PW_GATE v1 -->
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="referrer" content="no-referrer">
-<title>Protected preview</title>
-<style>:root{color-scheme:dark}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#0d0d0f;color:#f2f0e9}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px}
-.gate{width:min(420px,100%);border:1px solid #2a2a2e;border-radius:14px;padding:34px 30px 28px;background:#151518;box-shadow:0 18px 70px rgba(0,0,0,.45)}
-.gate-brand{font-size:11px;letter-spacing:.22em;color:#ee7b3d;font-weight:700;margin-bottom:22px}
-.gate h1{font-size:28px;line-height:1.15;margin:0 0 10px;font-weight:600}
-.gate p{font-size:14px;line-height:1.5;color:#a8a6a0;margin:0 0 22px}
-.gate label{display:block;font-size:12px;color:#cfccc3;margin:0 0 7px}
-.gate input{width:100%;background:#0d0d0f;border:1px solid #39393f;color:#fff;border-radius:8px;padding:12px 13px;font-size:16px;outline:none}
-.gate input:focus{border-color:#ee7b3d;box-shadow:0 0 0 3px rgba(238,123,61,.18)}
-.gate button{width:100%;margin-top:12px;border:0;border-radius:8px;padding:12px 14px;background:#ee7b3d;color:#17130f;font-weight:700;font-size:15px;cursor:pointer}
-.gate button:disabled{opacity:.5;cursor:wait}
-#gate-msg{min-height:20px;margin:14px 0 0!important;color:#e6aa89!important;font-size:13px!important}
-.gate small{display:block;margin-top:20px;color:#64615d;font-size:11px;line-height:1.55}
-noscript{display:block;padding:24px;text-align:center;color:#f2f0e9}</style>
-</head>
-<body>
-<main class="gate">
-  <div class="gate-brand">DARK RENDER</div>
-  <h1>Private preview</h1>
-  <p>This site is password protected. Enter the password to continue.</p>
-  <form id="gate-form" autocomplete="off" hidden style="display:none">
-    <label for="gate-pw">Password</label>
-    <input id="gate-pw" type="password" autocomplete="current-password" autofocus>
-    <button id="gate-submit" type="submit">Open</button>
-    <p id="gate-msg" role="alert" aria-live="polite"></p>
-  </form>
-  <small>Encrypted in the browser. Access is by password only.</small>
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кошторис настінної системи</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;background:var(--panel);border-radius:14px;padding:28px;margin:24px 0 36px}
+#total{font-size:clamp(34px,6vw,54px);line-height:1.05;font-weight:700;letter-spacing:-.02em;display:block;margin:4px 0 6px}
+#eur{display:block;font-size:24px;font-weight:600}#eurn{font-size:15px;margin:2px 0 18px}
+.parts{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;margin:0}.parts dd{margin:0;text-align:end;font-weight:600}.parts small{display:inline-block;min-width:84px;font-size:15px;font-weight:400;color:var(--soft)}
+fieldset{border:0;margin:0 0 20px;padding:0}legend{font-weight:600;padding:0;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg label{position:relative;cursor:pointer}.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:block;background:var(--fill);border-radius:8px;padding:9px 15px;font-weight:500}.seg input:checked+span{background:var(--ink);color:var(--panel)}.seg input:focus-visible+span{outline:2px solid var(--hit);outline-offset:2px}
+.seg+p{margin-top:8px;font-size:15px}
+section{margin-bottom:36px}.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:10px}.head .num{font-size:19px;font-weight:700}
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:14px;overflow:hidden}
+th,td{padding:11px 14px;text-align:end;border-top:1px solid var(--line);vertical-align:top}thead th{border:0;font-weight:500;font-size:14px;color:var(--soft)}
+th:first-child,td:first-child{text-align:start;padding-inline-start:22px}td:last-child,th:last-child{padding-inline-end:22px;font-weight:600}
+td small{display:block;font-size:14px;color:var(--soft)}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 48px}.notes h3{font-size:17px;margin:0 0 4px}
+@media(max-width:760px){.top,.notes{grid-template-columns:minmax(0,1fr)}.top{padding:20px}
+thead{display:none}table,tbody{display:block}tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 16px;border-top:1px solid var(--line)}tbody tr:first-child{border:0}
+td,td:first-child,td:last-child{display:block;border:0;padding:0}td:first-child{grid-column:1/-1}td.q{text-align:start}td.p{display:none}td.q::after{content:' × ' attr(data-p)}}
+@media print{.bar{display:none}body.page{background:#fff}}
+</style></head><body class="page">
+<header class="bar"><b>Настінна система</b><nav><a href="./">3D</a><a href="kreslennia.html">Креслення</a><a href="koshtorys.html" aria-current="page">Кошторис</a></nav></header>
+<main>
+<h1>Скільки коштує система у ВіЯр</h1>
+<p class="soft">Система 1728 × 2000 мм: панелі, шість полиць, книжкова полиця і стіл. Ціни з viyar.ua для Львова, <span id="date"></span>.</p>
+<div class="top"><div><span class="soft">Усього</span><output id="total" class="num"></output><output id="eur" class="num"></output><p class="soft" id="eurn"></p><dl class="parts" id="parts"></dl></div>
+<div><fieldset><legend>Ціна послуг</legend><div class="seg"><label><input type="radio" name="pr" value="p" checked><span>Звичайна</span></label><label><input type="radio" name="pr" value="pro"><span>ViyarPro</span></label></div><p class="soft">ViyarPro діє, якщо оформити замовлення самому на сайті.</p></fieldset>
+<fieldset><legend>Кронштейни</legend><div class="seg"><label><input type="radio" name="br" value="black" checked><span>Чорні</span></label><label><input type="radio" name="br" value="silver"><span>Срібні під фарбу</span></label></div><p class="soft" id="brn"></p></fieldset></div></div>
+<div id="groups"></div>
+<section><div class="head"><h2>Що уточнити й докупити</h2></div><div class="notes">
+<div><h3>Не входить у суму</h3><p>Доставка, кріплення до стіни, монтаж. Доставка фурнітури по Львову коштує 150 грн, доставку деталей рахує кол-центр. Самовивіз: Липинського 50а або Луганська 6.</p></div>
+<div><h3>Кріплення до стіни</h3><p>66 саморізів 4,5×60 з дюбелями Ø6: 36 на рейки, 30 на Click 2. На сайті ВіЯр їх не знайдено. Дрібні саморізи 3,5×16 і 3,5×30 коштують кілька десятків гривень.</p></div>
+<div><h3>Порізка — оцінка</h3><p>56 метрів пораховано за розкроєм на два листи. ВіЯр рахує за своїм, тож сума може трохи змінитися.</p></div>
+<div><h3>Отвір Ø15 на торець</h3><p>Таких дев’ять. Якщо ВіЯр порахує їх як торцеве фрезерування по 132 грн, вийде до 1 100 грн більше. Запитати в менеджера.</p></div>
+<div><h3>Чорні кронштейни</h3><p>У Львові їх немає. У Рівному (Київська 106) є обидва розміри з 18.12. L250 — розпродаж, тому підтвердити, що є 14 штук.</p></div>
+<div><h3>Розміри</h3><p>Зняті з фото. Перед замовленням звірити зі стіною. Мітки Ø2 під саморізи роблять вручну під час монтажу, у суму вони не входять.</p></div>
+</div></section>
 </main>
-<noscript>This site is password protected. Enable JavaScript to open it.</noscript>
+<script src="cost.js"></script>
 <script>
-(function(){
-  'use strict';
-  var D={"it":200000,"salt":"VY6McotPUZiJaOewqt2yAQ==","iv":"mx83Gw+Osslhqcyr","ct":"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"};
-  var SITE="stinova-systema";
-  var KEY='dark-preview-gate:' + SITE;
-  var enc=new TextEncoder();
-  function b(s){var bin=atob(s);var u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u;}
-  function derive(pw){
-    return crypto.subtle.importKey('raw',enc.encode(pw.normalize('NFKC')),'PBKDF2',false,['deriveKey']).then(function(base){
-      return crypto.subtle.deriveKey({name:'PBKDF2',salt:b(D.salt),iterations:D.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
-    });
-  }
-  function decrypt(pw){
-    return derive(pw).then(function(key){
-      return crypto.subtle.decrypt({name:'AES-GCM',iv:b(D.iv)},key,b(D.ct));
-    }).then(function(buf){ return new TextDecoder().decode(buf); });
-  }
-  function showGate(){
-    var f=document.getElementById('gate-form'); if(!f)return;
-    f.hidden=false; f.style.display='block';
-    var i=document.getElementById('gate-pw'); if(i){try{i.focus();}catch(e){}}
-  }
-  function unlock(html){
-    var hash=location.hash;
-    document.open(); document.write(html); document.close();
-    if(hash){setTimeout(function(){try{var el=document.getElementById(decodeURIComponent(hash.slice(1)));if(el)el.scrollIntoView();}catch(e){}},0);}
-  }
-  var saved=null; try{saved=sessionStorage.getItem(KEY);}catch(e){}
-  if(saved){
-    var f=document.getElementById('gate-form'); if(f)f.style.display='none';
-    decrypt(saved).then(function(html){unlock(html);}).catch(function(){
-      try{sessionStorage.removeItem(KEY);}catch(e){} showGate();
-    });
-    return;
-  }
-  showGate();
-  var f=document.getElementById('gate-form'), i=document.getElementById('gate-pw'), m=document.getElementById('gate-msg'), btn=document.getElementById('gate-submit');
-  if(!f||!i)return;
-  f.addEventListener('submit',function(ev){
-    ev.preventDefault(); var pw=i.value; if(!pw){m.textContent="Enter the password.";return;}
-    m.textContent="Checking…"; btn.disabled=true; i.disabled=true;
-    decrypt(pw).then(function(html){
-      try{sessionStorage.setItem(KEY,pw);}catch(e){}
-      unlock(html);
-    }).catch(function(){ m.textContent="Wrong password. Try again."; btn.disabled=false; i.disabled=false; i.select(); });
-  });
-})();
-</script>
-</body>
-</html>
+const $=s=>document.querySelector(s),f=(v,d=2)=>v.toLocaleString('uk-UA',{minimumFractionDigits:d,maximumFractionDigits:d}),r2=v=>Math.round(v*100+1e-6)/100;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function draw(){const pr=$('[name=pr]:checked').value,br=$('[name=br]:checked').value;let tot=0,parts='',html='';
+for(const g of COST.groups){let s=0,rows='';for(const r of g.rows){if(r.b&&r.b!==br)continue;const p=pr==='pro'&&r.pro||r.p,v=r2(p*r.q);s+=v;const q=r.q.toLocaleString('uk-UA')+' '+r.e;
+rows+=`<tr><td>${esc(r.n)}<small><a href="https://viyar.ua/ua/catalog/${r.u}/" target="_blank" rel="noopener">код ${r.c}</a>${r.w?', '+esc(r.w):''}</small></td><td class="q num" data-p="${f(p)} грн">${q}</td><td class="p num">${f(p)}</td><td class="num">${f(v)}</td></tr>`}
+s=r2(s);tot+=s;parts+=`<dt>${g.t}</dt><dd class="num">${f(s)} грн <small>≈ ${f(s/COST.eur)} €</small></dd>`;
+html+=`<section><div class="head"><h2>${g.t}</h2><span class="num">${f(s)} грн</span></div><table><thead><tr><th scope="col">Позиція</th><th scope="col">Кількість</th><th scope="col">Ціна, грн</th><th scope="col">Сума, грн</th></tr></thead><tbody>${rows}</tbody></table></section>`}
+$('#total').textContent=f(r2(tot))+' грн';$('#eur').textContent='≈ '+f(r2(tot)/COST.eur)+' €';$('#parts').innerHTML=parts;$('#groups').innerHTML=html;
+$('#brn').textContent=br==='black'?'Фарбувати нічого не треба, але їх везуть з Рівного.':'Є у Львові й дешевші, але всі 18 треба пофарбувати в чорний. Фарба в суму не входить.'}
+$('#date').textContent=COST.date;$('#eurn').textContent=`За курсом НБУ на ${COST.date}: ${f(COST.eur,4)} грн за євро. ВіЯр приймає гривні, тож банк може порахувати за своїм курсом.`;document.querySelectorAll('input').forEach(i=>i.addEventListener('change',draw));draw();
+</script></body></html>

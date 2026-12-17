@@ -1,91 +1,24 @@
-<!-- DARK_PW_GATE v1 -->
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="referrer" content="no-referrer">
-<title>Protected preview</title>
-<style>:root{color-scheme:dark}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#0d0d0f;color:#f2f0e9}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px}
-.gate{width:min(420px,100%);border:1px solid #2a2a2e;border-radius:14px;padding:34px 30px 28px;background:#151518;box-shadow:0 18px 70px rgba(0,0,0,.45)}
-.gate-brand{font-size:11px;letter-spacing:.22em;color:#ee7b3d;font-weight:700;margin-bottom:22px}
-.gate h1{font-size:28px;line-height:1.15;margin:0 0 10px;font-weight:600}
-.gate p{font-size:14px;line-height:1.5;color:#a8a6a0;margin:0 0 22px}
-.gate label{display:block;font-size:12px;color:#cfccc3;margin:0 0 7px}
-.gate input{width:100%;background:#0d0d0f;border:1px solid #39393f;color:#fff;border-radius:8px;padding:12px 13px;font-size:16px;outline:none}
-.gate input:focus{border-color:#ee7b3d;box-shadow:0 0 0 3px rgba(238,123,61,.18)}
-.gate button{width:100%;margin-top:12px;border:0;border-radius:8px;padding:12px 14px;background:#ee7b3d;color:#17130f;font-weight:700;font-size:15px;cursor:pointer}
-.gate button:disabled{opacity:.5;cursor:wait}
-#gate-msg{min-height:20px;margin:14px 0 0!important;color:#e6aa89!important;font-size:13px!important}
-.gate small{display:block;margin-top:20px;color:#64615d;font-size:11px;line-height:1.55}
-noscript{display:block;padding:24px;text-align:center;color:#f2f0e9}</style>
-</head>
-<body>
-<main class="gate">
-  <div class="gate-brand">DARK RENDER</div>
-  <h1>Private preview</h1>
-  <p>This site is password protected. Enter the password to continue.</p>
-  <form id="gate-form" autocomplete="off" hidden style="display:none">
-    <label for="gate-pw">Password</label>
-    <input id="gate-pw" type="password" autocomplete="current-password" autofocus>
-    <button id="gate-submit" type="submit">Open</button>
-    <p id="gate-msg" role="alert" aria-live="polite"></p>
-  </form>
-  <small>Encrypted in the browser. Access is by password only.</small>
-</main>
-<noscript>This site is password protected. Enable JavaScript to open it.</noscript>
-<script>
-(function(){
-  'use strict';
-  var D={"it":200000,"salt":"s3KQdkkmnXbP/YFvite3Lw==","iv":"vo7+uNfoa4NEXfOa","ct":"pnalnGsLZcAxasd5E6U+raRKfjh/PZWWdo/L1Vv81KIXYUPyaw7ps6Zi4+kR9d3NiJQers+9vF+vqBdLXAFwyfp13b8Be+qqhkxxb0PZhFJV0afPd5CrsIW3Jqy2MKbzxGevicVIO9zyiQ9PJzTyhSGr9tjiTJxO996/ecIUKAqlroVF6h1qFl1fzNSQrPF6SW9vvgdnJxRBf2puMMSuWm6ABG3O+lIvSdQkD4NmTXCPTfpVG85iEGq7NGGWHDIk9kmT8Rl0PkBM/CnUdwbQr1RpacZRPD2A6RusybkaTeWk0w/vpYkAsufvM5RtlpBRNt0h673BW0XRO8ZjAYlpNuexbn689l5mPjgZK4rUkt8l6XQxDYUjxiSPaV4L092TJbrVq/zAW8q5hXNweY7dlB4DB71H5kVUCXFEFvE3eUXUm829qA3iagtU48YD4r9AnesPOwId1OkvnBdMibFLFbcxqhed1ftUVSvA372/rjN+TTL83eaDCeHTKndhicQq1DS+Iv+hEIHRFwNULtCfRnIymQ3ESMuETMfVQUOzxTUD1z/BI1aVt5KbIcV1MbDO00QCVlOjLxyJ6GDAXobUrm0V2YIfUXNMWDmBznH9PMYF0LHk0bsD1wGwmuzrXMC6xatgEawIoxyObsUnFp6cK3Qg0xF/QCzNlid4yKbb3VLBYnLnxMQIZwqfAXrNTSWNdPYjdANcq1DDFmG4T+4FA2OCYfsaZgiWFun/uEE6UvTiMeQjucuULAsbCMQLYlk2W9qDGqvJFNEXdGDKv1P0GmY1H4HcngjRIVCdb6pGIOxEJW/uVp8XWOp/V9dzjgdicJu/p3vYMqqRS5yVN5qa9noqjL/NY0AcoBRO2SBAIAtq1Qk8nxoUlqRHrGNxsYiySXZPLr+3uVmoHZmibip/XPgkCN4GrR+on21kQagOi2B/GRA1mctFmTL7QrVPE0RBcFrPqNUyecrQj8eRfr9+AeI12GUyDFDkOxNUqjgARgetawkWuPiGpRduaEcxQP9GUithWpkeVDX1WGYRDFraJt+Nl2pojQYymHntSZw7+48nqMw45FLVNJlkwYNes4MX9gWFXBbgNZEo7jAq80ieeqwrit9NaCrv0vCgPsY8eqf5KxsyCM99GkbUdb/SyT9sb/JR+Dug8QfISM7kJQT20wbNZMZ9m337SXhBGkVJUu5vGvo4U2ifkxGgFGyp6rbGF0fTJ2oRSCqa5F3FQqq1qJEjzH9rA9LQtugi01pcsbnTofzC/AVgVm2iUzdNLS+vW0DgKcCePjnlziyhn3zq3tfNSx4ykXEThKAoM2aW4/75kUfblXy4iP7gHmKtbC4tdXpTsiqlHkCcUn0crBNEws+x79fKMnvIASox6s3RRTOeDo+WqqSsXA9/ZQe4dNhowsLpc6tUIansq6ZIOea8WYffs4OGimM/ulpEkiBHMWnWwFxll+88A0ealg9O5yd3OXNJmhbYCb5M9EtXxpDYCp7w7QVLe/C3m7ywblVCnykLaIDdWCFAPV4/ePM9AQqlg9GiClk8DqcCOfGGhIVLRNTnGkDWFuYi57qqfB72fQrPHUm0ndmeGXXGYZ5liTcmsdnLSgoxi+l+dFTuBImAjq1+8VZuEVmJi9LZ5tIVO1pqPKBd8y+durd+s2TLTQbHo0oirC9C7IGhfxtVSOaPPSPeGPqsOnS9p1hU3FhFLiXP/oQf1/qlTk8Ve6PHzSIRQ3dis/ZA7KkaSbmLmv5ZXtm+2tZ4d3PunK8H7JOdb5R95SzFVla4uAvXcn+ExYms4p0X7znYWiqoPjo3sMBjg99spBxA/y547J27HiXhPN9rmjBZUl/qPb7b2Uuz2nXzQWEYnfY8tmzu1m00RpwPxdF3ATXbg0fG7zhsoS2dWMKiXBThCtiEWW7uqNWJd5Qb22Yq2ji7CByLTcNyUlxfZFZ2k/i4bE8xHteKmTav3efg4qcgF+La2qQQwKp+Wqc0cDB3qA29V5wU4votSmh2R9iY8dfXO4iKmVbsJ7rrgE5iZWsIHq16FMzWurOhcBelvxnH/OxaM1+6v/hk5hzbH/+PSyhxucxFEq3JNDdHifYF1lFi4Es8CW1hKy8ZXLGJp2PxOmVw/aG3o8A7o5/TDYgOfz4W6T8bOdNMazZPtDlRvLDHkLdgb/GBNSpkvMsa+mnQ7xm38tIb3N9BtbxzBTqCpvrnFo3EQeAH6XjR79ahFW67Hh8IE3QUrdR9Nq41dKfbH/3xAJmpqCNm7Q6+fODmj03WDPposvsTCEOLtiiBCqZUJSLAmtLX8kC9vkpazHC2MZb8UGtdFbtMaFcRYRvDRnJAzZQryvSRoStImSzyh7+tsZXczr/O16ZeNl2/wUz2sbxy9zAYFwOF/cH+4bLjv+5T/bk7cQia380TxtE++/tBUwdZScObvO1/NhJMtg+q0HqnwKERd1aRiTOnG4rsdvSKuAONqw8PrKQ+BrYeWRDffSP3CMgAg9/rZoEUyA0l8pvUoF/J3TvUSCDjH2w9xHUNaI66NSQipRS6E3rUrlWlBw9gl6XQpRvNWC/SfvgDFJMuJX3c+hNd3k1SqkSPcKgvW+3uzC+IANxQ/uRwte0pCXSzHeftVxbuKSenvb7vHESJR9KxAOwJ0ZcnYsQSFrxLn/wq/QJ+I56xFWZmDaalGRpQM+aZEdxrkqRr/WM7l/klMDCz4HNrwVklryueZmgVX1LuR4oOSwntnOkkqvDzbRElqpvAPuBf+6EfGy9FocehbWzXuBJgNNfBBNCg6BDw3VPN1zhtXp/cMp7VSViStiSv12Q3uYHNsLOOhUhWJNIEwn+eD98UzYC9d82XvJ18c8texj66vbgwKyL5Vp9DH2znCRWU8j07FpNr9MbW40dWvqk0qivvZ3C5k8hgJMuwHK/9LvuNpiFWRC9dfBgma9HLZGW88Ye9pkHfQoi2BY8XTCndwOInDkON2DLwU2UjcfT8xJpSdXQERXbWvA3Qi9rtdsT7KR2U6amfjq2bIneMCYytV9SaK1pQGhz4lOGet1C6rIVNeWXSe8voQok0N+V6Qol+JyCGm1KJJdsIdzrWfJYFSCBOROn4EFIWMUz5gl4nuMGQDG7IOdGRaqKrwBFMVd8nGeOPrfnHKVbbPhk+9L6InQhppNgVnJxhW8qrYlVg4AypIz+pkGkl93APjobQeE3vVOUSWTO0RrDqmbGlzluZ4Xh7gr91C8bWD+d52ktk5bY5FudusvwV2lVY/7lD5Y4RZKkF6ce9QTpCxlJgZa60CisQBNevUvGUZ39B3QHL/DFbJ4bMyerUSIefb2IKLaRhgZuPJpkPMp19s7ZFBN464e38tt2ABwB81M5xvExuMI0U/TflsYYESFd5sub63846oZ42zYg5RNuoRDpBDQRdQsw1ePt4lMitOCNJL57KTEGsORnsJJoESSUBbV19HLs9CbowZnCzkkfDSJhXQRGv8PoULJ9Ch0bApk3OIV7wq1aaSl31089fmOQZELgbijfMYTPm6PwYOSdF6kAp8hi5GEVzEU2+Y9LeAMPTAfamHHaGtIxF6wnW8Cy5s056kSQpIgYW/TrSIHIwBRSW8pzZq4EhAz27msdimB54cxH751JYbzQCzuOsq/ksG7Xjz1qH7rWkh5IiLY8KVluYLgKaaJ8RnSSLuh7yVCgeBZc5/RO4qu1ZkCZzT7OUryv7YkulxpDRueC2jpMbvw2/fsfGRLsSI9HwzeRzIlOCHJ8tX5/iKPBo6BAN0GMbw4ewv8FeT9yCaIyCZ3kLGNta+Av35dc6L7MWP7GJn+/aMvi7kf//9++6D1zWUso9vzC7wdH21KopNjHg2lVOzT7LXTUX6ogsQgmgCAoqTb+qJ32d5Spqm4tZoSUR1UP2OuTqSSE2F57ZsxOo+qcFohpNgCtFzfch0QGHQu9pWD8XjGzyRr8nUzinMggFWgyITH2Lsc8gTiGuiPHqPEf7jOpZ/TxZUuLwfz3U123erLyGUF0dCKDZFvsr7bKpO2KOPX3+w2LvNNoCeq++bCN5Op/Bgmg/RYMJfmNcZoZBBDu6MIGnH3rNcsFKmvo///hGCftJaZtOgDRcKNgzHzi8o9LOSYXbRNx2pNd5SVknjlDEdK6w6zlQAZMVMSH5a2aDdPgMU2eX9KbO2z7UVPyZsiXUcAx8L07u+Ga7ZtRpBKGn5UFBzKrl48260+lv1PzaIUOIo53aIjTSxBdfmrcrNpT108pUuWtTPmQNKwyYDbi3C1EJ+S+NKxMEKkdD5VO45AN1qmzplvnJcIf1Y7sE8UwNL27rcHZpAl+N/N9ZWTCJrSv/FWm+sOpaIplO1VTi/aOpD+JfOjFkH8KNV6yZ8RGI1BU9/SjN8kRT530XvIl1AgU5dZWf0cdGRpMVJvIyxla1ENcwQgxuJU3G9onDPbtACKA/inVNbVP6d5FyDnlrtx4uKdhxe3rrZELyHpLVyiMvECgPsc2X0UFQDet+JxSESpCB49/vix2Q6RtmzTRVdudNR5i9+gZ4xCCmEbxBXVJ4svU9Rt/KbnNexRGPLHVKEqE3gVh0JZ2FYcmaS3SkWJken7aWNIZTEfqDVPBgR8NSopXu7IepEf2BTOl3kK19a4dhcZQDsDbQqYy+mCAOvxf0NjGmLzG6JpTDljW1X/34yn4exizJq1JkLxvQZNRXQn6I9D3DOsgdgZVoTRU="};
-  var SITE="stinova-systema";
-  var KEY='dark-preview-gate:' + SITE;
-  var enc=new TextEncoder();
-  function b(s){var bin=atob(s);var u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u;}
-  function derive(pw){
-    return crypto.subtle.importKey('raw',enc.encode(pw.normalize('NFKC')),'PBKDF2',false,['deriveKey']).then(function(base){
-      return crypto.subtle.deriveKey({name:'PBKDF2',salt:b(D.salt),iterations:D.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
-    });
-  }
-  function decrypt(pw){
-    return derive(pw).then(function(key){
-      return crypto.subtle.decrypt({name:'AES-GCM',iv:b(D.iv)},key,b(D.ct));
-    }).then(function(buf){ return new TextDecoder().decode(buf); });
-  }
-  function showGate(){
-    var f=document.getElementById('gate-form'); if(!f)return;
-    f.hidden=false; f.style.display='block';
-    var i=document.getElementById('gate-pw'); if(i){try{i.focus();}catch(e){}}
-  }
-  function unlock(html){
-    var hash=location.hash;
-    document.open(); document.write(html); document.close();
-    if(hash){setTimeout(function(){try{var el=document.getElementById(decodeURIComponent(hash.slice(1)));if(el)el.scrollIntoView();}catch(e){}},0);}
-  }
-  var saved=null; try{saved=sessionStorage.getItem(KEY);}catch(e){}
-  if(saved){
-    var f=document.getElementById('gate-form'); if(f)f.style.display='none';
-    decrypt(saved).then(function(html){unlock(html);}).catch(function(){
-      try{sessionStorage.removeItem(KEY);}catch(e){} showGate();
-    });
-    return;
-  }
-  showGate();
-  var f=document.getElementById('gate-form'), i=document.getElementById('gate-pw'), m=document.getElementById('gate-msg'), btn=document.getElementById('gate-submit');
-  if(!f||!i)return;
-  f.addEventListener('submit',function(ev){
-    ev.preventDefault(); var pw=i.value; if(!pw){m.textContent="Enter the password.";return;}
-    m.textContent="Checking…"; btn.disabled=true; i.disabled=true;
-    decrypt(pw).then(function(html){
-      try{sessionStorage.setItem(KEY,pw);}catch(e){}
-      unlock(html);
-    }).catch(function(){ m.textContent="Wrong password. Try again."; btn.disabled=false; i.disabled=false; i.select(); });
-  });
-})();
-</script>
-</body>
-</html>
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Креслення настінної системи</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.lead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px;margin-bottom:20px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 28px}.toc a{font-size:15px;padding:7px 12px;background:var(--panel)}
+figure{margin:0 0 28px;scroll-margin-top:72px}.scroll{overflow-x:auto;border-radius:8px}
+.scroll svg{display:block;width:100%;min-width:860px;height:auto;font-family:Onest,"Segoe UI",sans-serif;font-size:3.1px;fill:#1d1a17}
+svg .paper{fill:#fff}svg .b{fill:#fff;stroke:#1d1a17;stroke-width:.3}svg .dk{fill:#d9c3ac}svg .bk{fill:#1d1a17;stroke:#1d1a17;stroke-width:.1}svg .br{fill:#2f52c8;stroke:#1d3791;stroke-width:.15}svg .cl{fill:#c9d4f7}
+svg .hat{stroke:#1d1a17;stroke-width:.3}svg .ha{stroke:#a58a6f;stroke-width:.3}svg .off{fill:#eee9e3;stroke:#1d1a17;stroke-width:.3}
+svg .d{stroke:#6d655e;stroke-width:.15}svg .k{stroke:#1d1a17;stroke-width:.35}svg .g{stroke:#c9c3bc;stroke-width:.15}svg .no{fill:none;stroke-width:.25}svg .ax{stroke:#6d655e;stroke-width:.15;stroke-dasharray:4 1 .8 1}svg .hd{stroke:#1d1a17;stroke-width:.2;stroke-dasharray:1.6 .8}svg .r{stroke:#c3321f;stroke-width:.45}
+svg .m{text-anchor:middle}svg .e{text-anchor:end}svg .h{font-weight:600;font-size:3.6px}svg .s{font-size:2.8px;fill:#5d554e}svg .lt{font-size:2.3px}svg .t{font-size:4.6px;font-weight:700}svg .n{font-weight:700}svg .bg{font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:1.2}
+@page{size:A4 landscape;margin:0}
+@media print{.page .bar,.lead,.toc,main>p{display:none}body.page{background:#fff}.page main{padding:0;max-width:none}figure{margin:0}figure+figure{break-before:page}.scroll{overflow:hidden;border-radius:0}.scroll svg{width:100%;height:209mm;min-width:0}}
+</style></head><body class="page">
+<header class="bar"><b>Настінна система</b><nav><a href="./">3D</a><a href="kreslennia.html" aria-current="page">Креслення</a><a href="koshtorys.html">Кошторис</a></nav></header>
+<main><div class="lead"><div><h1>Креслення</h1><p class="soft">Аркуші A4 у масштабі, побудовані з тієї самої моделі, що й 3D. Розміри зняті з фото: перед роботою звірити зі стіною.</p></div><a class="btn" href="kreslennia.pdf">Завантажити PDF</a></div>
+<p class="soft">Таблиці деталей для ViyarPro, розміри пильні: <a href="ViyarPro_DSP18.csv" download>ДСП 18</a>, <a href="ViyarPro_zshyvka36.csv" download>зшивка 36</a>.</p>
+<nav class="toc" id="toc" aria-label="Аркуші"></nav><div id="sheets">Малюю аркуші…</div></main>
+<script src="data.js"></script><script src="kreslennia.js"></script>
+<script>const q=s=>document.getElementById(s);q('sheets').innerHTML=SHEETS.map((s,i)=>`<figure id="a${i+1}"><div class="scroll" tabindex="0" role="group" aria-label="Аркуш ${i+1}">${s.svg}</div></figure>`).join('');q('toc').innerHTML=SHEETS.map((s,i)=>`<a class="btn" href="#a${i+1}">${i+1}. ${s.title}</a>`).join('');if(location.hash)document.querySelector(location.hash)?.scrollIntoView()</script>
+</body></html>
